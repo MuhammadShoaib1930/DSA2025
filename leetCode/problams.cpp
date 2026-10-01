@@ -647,10 +647,116 @@ public:
         return store.empty();
     }
 };
+// 242. Valid Anagram
+bool isAnagram(string s, string t) {
+    if (s.size() != t.size())return false;
+    vector<int> sStore = vector<int>(27, 0);
+    vector<int> tStore = vector<int>(27, 0);
+    for (int i = 0; i < s.size(); i++)
+    {
+        sStore[s[i] - 'a']++;
+        tStore[t[i] - 'a']++;
+    }
+    for (int i = 0; i < 27; i++)
+    {
+        if (sStore[i] != tStore[i])return false;
+    }
+    return true;
+}
+// 258. Add Digits
+int addDigits(int num) {
+    if (num <= 9)return num;
+    int sum = 0;
+    while (num >= 10)
+    {
+        sum += num % 10;
+        num /= 10;
+        if (num < 10) {
+            num += sum;
+            sum = 0;
+        }
+    }
+    return num;
+}
+// 263. Ugly Numbert
+
+bool isUgly(int n) {
+    if (n < 1)return false;
+    if (n == 1 || n == 2 || n == 3 || n == 5)return true;
+    while (n > 1)
+    {
+        if (n % 2 == 0) {
+            n /= 2;
+            continue;
+        }
+        if (n % 3 == 0) {
+            n /= 3;
+            continue;
+        }
+        if (n % 5 == 0) {
+            n /= 5;
+            continue;
+        }
+        return false;
+    }
+    return true;
+}
+// 278. First Bad Version
+// the isBadVersion function is provided by leetCode, so do not juge the function.It does not provide logic.
+bool isBadVersion(int m) { return true; }
+int part(int s, int e) {
+    int m = s + (e - s) / 2;
+    if (s > e)return INT_MAX;
+    if (isBadVersion(m)) {
+        int s = part(s, m - 1);
+        return min(s, m);
+    }
+    return part(m + 1, e);
+}
+int firstBadVersion(int n) {
+    if (n == 1)return n;
+    return part(1, n);
+}
+// 15. 3Sum
+
+vector<vector<int>> threeSum(vector<int>& nums) {
+    set<vector<int>> data = {};
+    int n = nums.size();
+    sort(nums.begin(), nums.end());
+    for (int i = 0; i < n; i++)
+    {
+        int k = i + 1;
+        int j = n - 1;
+        while (k < j)
+        {
+            if (nums[i] + nums[j] + nums[k] == 0) {
+                data.insert({ nums[i], nums[j], nums[k] });
+                while (j > k && nums[j] == nums[j - 1])j--;
+                while (k < j && nums[k] == nums[k + 1])k++;
+
+
+                j--;
+            }
+            else if (nums[i] + nums[j] + nums[k] > 0) {
+                j--;
+            }
+            else {
+                k++;
+            }
+        }
+
+    }
+    vector<vector<int>> result;
+    for (auto&& i : data)
+    {
+        result.push_back(i);
+    }
+
+    return result;
+
+}
 int main() {
     freopen("input.txt", "r", stdin);
     freopen("output.txt", "w", stdout);
-
-
     return 0;
 }

@@ -307,14 +307,29 @@ TreeNode<int>* invertTree(TreeNode<int>* root) {
 
     invertTreePart(root);
     return root;
+
+}
+// 257. Binary Tree Paths
+void binaryTreePathsPart(TreeNode<int>* root, vector<string>& result, string path = "") {
+    if (root == nullptr)return;
+    path += to_string(root->val);
+    if (root->left == nullptr && root->right == nullptr) {
+        result.push_back(path);
+        return;
+    }
+    path+="->";
+    binaryTreePathsPart(root->left, result, path);
+    binaryTreePathsPart(root->right, result, path);
+}
+vector<string> binaryTreePaths(TreeNode<int>* root) {
+    vector<string> result = {};
+    binaryTreePathsPart(root, result);
+    return result;
 }
 int main() {
     freopen("input.txt", "r", stdin);
     freopen("output.txt", "w", stdout);
     TreeNode<int>* head = inputBinaryTreeLevelOrder<int>();
-    TreeNode<int>* h1 = invertTree(head);
-    printBinaryTreeLevelOrder(h1);
-
-
+    printVector<string>(binaryTreePaths(head));
     return 0;
 }
